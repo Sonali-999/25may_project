@@ -1,0 +1,298 @@
+@font-face {
+    font-family: 'SF Pro';
+    src: url(/assets/Fonts/sf-pro-icons_regular.ttf);
+}
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
+body {
+    font-family: -apple-system, 'SF Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #1d1d1f;
+    background: #fff;
+    overflow-x: hidden; 
+}
+
+#main {
+    width: 100%;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2vw;
+    width: 100%;
+    height: 44px;               
+    background-color: rgba(245, 245, 247, 0.85);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    border-bottom: 0.5px solid rgba(0, 0, 0, 0.12);
+}
+                    
+nav a {
+    text-decoration: none;
+    color: #1d1d1f;
+    font-size: 12px;        /* was 1.2rem — too big */
+    font-weight: 400;       /* was bold — Apple uses regular */
+    opacity: 0.8;
+    transition: opacity 0.15s ease;
+}
+
+nav a:hover { opacity: 1; }
+
+nav i {
+    font-size: 14px;        
+    color: #1d1d1f;
+    opacity: 0.8;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+nav i:hover { opacity: 1; }
+
+.part1 {
+    padding: 40px 0 0;
+    border-bottom: 0.5px solid #d2d2d7;
+}
+
+.header {
+    padding: 0 40px 20px;
+}
+
+.header h1 {
+    font-size: 48px;
+    font-weight: 600;
+    letter-spacing: -0.003em;
+    color: #1d1d1f;
+}
+
+.grid-list {
+    display: flex;
+    align-items: flex-end;     
+    gap: 12px;                 
+    list-style: none;
+    overflow-x: auto;           
+    overflow-y: visible;
+    padding: 0 40px 0;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.grid-list::-webkit-scrollbar { display: none; }
+.grid-list { scrollbar-width: none; -ms-overflow-style: none; }
+
+.grid-item {
+    flex: 0 0 auto;             
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 16px 16px 0;
+    min-width: 80px;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.grid-item:hover {
+    border-bottom-color: #1d1d1f;
+}
+
+.grid-item a {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 64px;
+    text-decoration: none;
+}
+
+.grid-item img {
+    max-height: 60px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+    transition: transform 0.2s;
+}
+
+.grid-item:hover img {
+    transform: scale(1.04);
+}
+
+.grid-item p {
+    margin-top: 10px;
+    padding-bottom: 12px;
+    font-size: 12px;
+    color: #1d1d1f;
+    font-weight: 400;
+    white-space: nowrap;        
+}
+
+.grid-item--text {
+    justify-content: flex-end;
+    padding-bottom: 0;
+}
+
+.grid-item--text a {
+    height: auto;
+    font-size: 12px;
+    color: #0066cc;
+    padding-bottom: 22px;
+}
+
+.grid-item--text a:hover { text-decoration: underline; }
+
+.part2 {
+    background-color: #f5f5f7;
+    padding: 80px 0 0;
+}
+
+.header2 {
+    max-width: 1200px;
+    /* margin: 0 auto; */
+    padding: 0 40px 48px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.header2 h2 {
+    font-size: 48px;
+    font-weight: 600;
+    letter-spacing: -0.003em;
+    color: #1d1d1f;
+}
+
+.compare-link {
+    font-size: 17px;
+    color: #0066cc;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.compare-link:hover { text-decoration: underline; }
+
+.explore-list {
+    display: flex;              /* ← flex goes on the LIST (parent) */
+    flex-direction: row;        /* cards sit side by side */
+    align-items: flex-start;    /* cards align at top edge */
+    gap: 20px;
+    list-style: none;
+    overflow-x: auto;           /* ← horizontal scroll on the list */
+    overflow-y: visible;
+    padding: 0 40px 60px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.explore-list::-webkit-scrollbar { display: none; }
+.explore-list { scrollbar-width: none; -ms-overflow-style: none; }
+
+.explore-item {
+    flex: 0 0 auto;             /* don't shrink — forces parent to scroll */
+    width: 320px;
+    display: flex;
+    flex-direction: column;     /* stack image → text vertically */
+    align-items: stretch;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    /* NO overflow-x:auto here — that made each card scroll internally */
+}
+
+.explore-item > a {
+    display: block;
+    width: 100%;
+    line-height: 0;             /* removes gap below inline image */
+}
+
+.explore-item img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;          /* fills the box without squishing */
+    display: block;
+    border-radius: 0;           /* card has the radius, not the image */
+    transition: transform 0.3s ease;
+}
+
+.explore-item:hover img {
+    transform: scale(1.02);
+}
+
+/* .card-text wraps all text so we only set padding once */
+.card-text {
+    padding: 20px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.card-text h3 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1d1d1f;
+    letter-spacing: -0.003em;
+    /* NO white-space: nowrap — let the name wrap if needed */
+}
+
+.tagline {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.43;
+    color: #6e6e73;
+    /* white-space defaults to normal — text wraps. Good. */
+}
+
+.price-main {
+    margin-top: 14px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1d1d1f;
+}
+
+.price-emi {
+    margin-top: 2px;
+    font-size: 12px;
+    color: #6e6e73;
+}
+
+.cta-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.cta-learn {
+    font-size: 14px;
+    color: #0066cc;
+    text-decoration: none;
+}
+
+.cta-learn:hover { text-decoration: underline;  }
+
+.cta-buy {
+    font-size: 14px;
+    color: #fff;
+    background: #0066cc;
+    padding: 7px 16px;
+    border-radius: 980px;       /* pill shape */
+    text-decoration: none;
+    transition: background 0.2s;    
+}
+
+.cta-buy:hover { background: #0077ed; }
